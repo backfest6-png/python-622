@@ -1,0 +1,1 @@
+https://github.com/backfest6-png/python-622/tree/main/django_blog

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ project_title }}</title>
+</head>
+<body>
+    <main>
+        <h1>{{ project_title }}</h1>
+        <p>Автор: {{ author_name }}</p>
+        <p>{{ project.purpose }}</p>
+        <p>Технологии: {{ project.technologies.0 }}, {{ project.technologies.1 }}, {{ project.technologies.2 }}</p>
+    </main>
+</body>
+</html>
