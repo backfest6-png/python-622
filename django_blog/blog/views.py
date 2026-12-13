@@ -3,10 +3,10 @@ from django.shortcuts import render
 
 def index(request):
     context = {
-        "blog_name": "Заметки Екатерины",
+        "blog_name": "Заметки Евгения",
         "description": "Блог об обучении программированию и новых проектах.",
         "author": {
-            "name": "Екатерина",
+            "name": "Евгений",
             "role": "Автор блога",
         },
         "tags": ["Python", "Django", "SQLite"],
@@ -17,7 +17,7 @@ def index(request):
 def about(request):
     context = {
         "project_title": "О проекте",
-        "author_name": "Екатерина",
+        "author_name": "Евгений",
         "project": {
             "purpose": "Учебный блог для заметок о программировании.",
             "technologies": ["Python", "Django", "django-environ"],
