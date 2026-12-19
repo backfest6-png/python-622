@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .data import CATEGORIES, POSTS
 
 
 def index(request):
@@ -22,5 +23,16 @@ def about(request):
             "purpose": "Учебный блог для заметок о программировании.",
             "technologies": ["Python", "Django", "django-environ"],
         },
+        "status": "beta",
     }
     return render(request, "blog/about.html", context)
+
+
+def post_list(request):
+    published_posts = [post for post in POSTS if post["is_published"]]
+    context = {
+        "title": "Лента публикаций",
+        "categories": CATEGORIES,
+        "posts": published_posts,
+    }
+    return render(request, "blog/post_list.html", context)

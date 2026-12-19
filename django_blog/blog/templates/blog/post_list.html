@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+</head>
+<body>
+    <main class="container">
+        <nav class="nav">
+            <div class="nav__links">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'post_list' %}">Публикации</a>
+                <a href="{% url 'about' %}">О проекте</a>
+            </div>
+        </nav>
+        <h1>{{ title }}</h1>
+        <ul class="categories">
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% endfor %}
+        </ul>
+        <section id="results" class="post-list">
+            {% for post in posts %}
+                <article class="post-card{% if post.rating == 3 %} post-card--featured{% endif %}">
+                    {% if post.image %}
+                        <img src="{% static 'blog/images/'|add:post.image %}" alt="{{ post.title }}">
+                    {% else %}
+                        <div class="post-card__placeholder">Изображение отсутствует</div>
+                    {% endif %}
+                    <div class="post-card__content">
+                        <p class="muted">{{ post.category.name }} · {{ post.author }} · Просмотры: {{ post.views }}</p>
+                        <h2>{{ post.title }}</h2>
+                        <p>{{ post.description }}</p>
+                        <p>Рейтинг: <span class="rating-{% if post.rating == 3 %}high{% elif post.rating == 2 %}mid{% else %}low{% endif %}">{{ post.rating }}</span></p>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">Пока публикаций нет.</div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
