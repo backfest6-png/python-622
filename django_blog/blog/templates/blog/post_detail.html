@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} — {{ block.super }}{% endblock title %}
+{% block content %}
+    <article class="post-detail">
+        <a class="post-detail__back" href="{% url 'post_list' %}">← Вернуться к публикациям</a>
+        {% if post.image %}
+            <img src="{% static 'blog/images/'|add:post.image %}" alt="{{ post.title }}">
+        {% else %}
+            <div class="post-card__placeholder">Изображение отсутствует</div>
+        {% endif %}
+        <h1>{{ post.title }}</h1>
+        <p class="muted">{{ post.category.name }} · {{ post.author|default:"Автор не указан" }} · Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}</p>
+        <div class="post-detail__body">{{ post.text|linebreaks }}</div>
+        <h2>Хэштеги</h2>
+        <p>{{ post.hash_tags|join:", "|default:"Без хэштегов" }}</p>
+    </article>
+{% endblock content %}
